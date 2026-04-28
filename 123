@@ -1,0 +1,15 @@
+import streamlit as st
+import yfinance as yf
+
+st.title("📈 주식 추천 앱")
+
+TICKERS = ["AAPL", "MSFT", "NVDA", "TSLA"]
+
+if st.button("추천 받기"):
+    for t in TICKERS:
+        stock = yf.Ticker(t)
+        data = stock.history(period="1mo")
+
+        if not data.empty:
+            price = data["Close"].iloc[-1]
+            st.write(f"{t} 현재 가격: {price}")
